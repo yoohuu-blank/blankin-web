@@ -1665,7 +1665,7 @@ footer .ftag{display:block;margin:6px 0 18px;color:var(--fg);font-weight:500}
   #p-portfolio#p-portfolio .works .card.photo .t b{color:var(--t2)}
 }
 .tl-toggle{display:none}
-@media (max-width:767px){ /* 회사소개 연혁: 최근 3개만 보이고 펼쳐보기 */
+@media all{ /* 회사소개 연혁: 최근 3개만 보이고 펼쳐보기 (PC·모바일 공통) */
   #p-about#p-about #hist.tl-fold .tl-item:nth-child(n+4){display:none}
   #p-about#p-about #hist.tl-fold .tl-item:nth-child(3){padding-bottom:0}
   #p-about#p-about #hist.tl-fold .tl-item:nth-child(3) .tl-rail::before{display:none}
@@ -1810,6 +1810,33 @@ footer .ftag{display:block;margin:6px 0 18px;color:var(--fg);font-weight:500}
 
 @media (min-width:768px){
   main :is(p,h1,h2,h3,h4,figcaption,.lead,.quote){text-wrap:balance;word-break:keep-all}
+}
+/* ── PC 미세 조정 (11/30) ── */
+@media (min-width:768px){
+  /* 솔루션 작업 묶음: 분류·연도 한 줄 */
+  #p-solution #sol-gallery .card{container-type:inline-size}
+  #p-solution #sol-gallery .card .t span{font-size:clamp(12px,5.7cqw,14px);letter-spacing:-.025em}
+  @media (max-width:1099px){#p-solution #sol-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* 회사소개 브랜드: 설명 한 줄 */
+  #p-about .brands .card{container-type:inline-size}
+  #p-about .brands .card p{font-size:clamp(12px,6.2cqw,15px);letter-spacing:-.025em}
+  /* 임팩트: 모두 보기 밑줄은 글자 길이만큼 */
+  #p-impact .cards.tight .tlink{justify-self:start}
+  /* 파트너 로고: 눈에 보이는 크기 맞춤 */
+  #p-impact .mq-track img{max-width:none;max-height:none;height:auto}
+  #p-impact .mq-track img[src$="cd142ddbe328.webp"]{width:150px}
+  #p-impact .mq-track img[src$="d5e512342cb9.webp"]{width:150px}
+  #p-impact .mq-track img[src$="3f75ea1247f2.webp"]{width:100px}
+  #p-impact .mq-track img[src$="b09727cbfd18.webp"]{width:108px}
+  #p-impact .mq-track img[src$="ef06b4f0a2cd.webp"]{width:124px}
+  #p-impact .mq-track img[src$="ddbbac8b7c4d.webp"]{width:148px}
+  #p-impact .mq-track img[src$="99c8e3b90b3e.webp"]{width:136px}
+  #p-impact .mq-track img[src$="7668d5a5005f.webp"]{width:112px}
+  /* 포트폴리오 정렬: 화살표를 안쪽으로 */
+  #p-portfolio .tools select{-webkit-appearance:none;appearance:none;flex:0 0 132px;padding-right:42px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23111111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 4.5 6 8l3.5-3.5'/></svg>");background-size:12px 12px;background-position:right 18px center;background-repeat:no-repeat;cursor:pointer}
+  /* 연혁: 접었을 때 위치 */
+  #p-about #hist{scroll-margin-top:120px}
+  #p-about#p-about .tl-toggle{margin-top:4px}
 }
 </style>
 
@@ -2190,7 +2217,7 @@ footer .ftag{display:block;margin:6px 0 18px;color:var(--fg);font-weight:500}
           <div>지속 가능한 운영 시스템을 구축합니다</div>
         </div>
       </div>
-      <p class="down"><span class="dk">계획안이 아니라 <span>변화된 현장의 결과</span><span style="white-space:nowrap">로 증명합니다</span></span><span class="mo"><span class="g">계획안이 아니라</span><span class="b">변화된 현장의 결과로 증명합니다</span></span></p>
+      <p class="down"><span class="dk">계획안이 아니라 <span>변화된 현장의 결과</span>로 증명합니다</span><span class="mo"><span class="g">계획안이 아니라</span><span class="b">변화된 현장의 결과로 증명합니다</span></span></p>
     </div>
   </section>
 
@@ -2201,7 +2228,7 @@ footer .ftag{display:block;margin:6px 0 18px;color:var(--fg);font-weight:500}
     <p class="lead" style="margin-top:12px;max-width:640px;color:var(--body)">비어 있는 상가와 건물을 동네 창업가의 첫 무대로 바꿉니다. 발굴하고, 키우고, 가게를 열 때까지 함께합니다.</p>
     <div class="cards sol">
       <a class="card bg wide" href="#portfolio" data-work="site-31" style="text-decoration:none"><img src="photos/0ef065d036fc.webp" alt="리부트 울산 태화동 내가게" loading="lazy"><div class="t"><span class="k">대표 프로젝트 · 울산 중구</span><h3>리부트 울산 ‘태화동 내가게’</h3><p><span class="dk">울산 태화동의 빈 상가를 로컬 창업가의 첫 가게로 바꾸는 프로젝트입니다. 로컬창업캠프로 60개 팀의 창업 풀을 만들고, 그중 선발된 팀이 태화동에 실제 가게를 열 때까지 공간과 운영을 함께합니다.</span><span class="mo">태화동의 빈 상가를 로컬 창업가의 첫 가게로 바꿉니다. 로컬창업캠프 60개 팀 중 선발된 팀이 가게를 열 때까지 공간과 운영을 함께합니다.</span></p><span class="tlink">자세히 보기 →</span></div></a>
-      <a class="card photo" href="#portfolio" data-work="site-32" style="text-decoration:none"><img class="media" src="photos/f4fbe66ce314.webp" alt="액티브 군산" loading="lazy"><div class="t"><span class="k">전북 군산</span><h3>액티브 군산</h3><p><span class="dk">군산의 유휴공간을 거점으로 지역 창업가를 발굴하고 연결합니다.</span><span class="mo">지역 창업가 발굴과 연결</span></p><span class="tlink">자세히 보기 →</span></div></a>
+      <a class="card photo" href="#portfolio" data-work="site-32" style="text-decoration:none"><img class="media" src="photos/f4fbe66ce314.webp" alt="액티브 군산" loading="lazy"><div class="t"><span class="k">전북 군산</span><h3>액티브 군산</h3><p><span class="dk">군산 영화시장을 거점으로 상인들과 관계를 맺고,<br>새로운 창업가를 발굴해 지역과 연결했습니다.</span><span class="mo">지역 창업가 발굴과 연결</span></p><span class="tlink">자세히 보기 →</span></div></a>
       <a class="card photo" href="#portfolio" data-work="site-33" style="text-decoration:none"><img class="media" src="photos/42f83832cef3.webp" alt="과천 새서울플라자" loading="lazy"><div class="t"><span class="k">경기 과천</span><h3>과천 새서울플라자</h3><p><span class="dk">오래된 상가의 빈 점포를 청년 창업가의 점포로 고쳐, 상가에 새로운 사람과 활기를 들였습니다.</span><span class="mo">빈 점포를 청년 창업가의 점포로</span></p><span class="tlink">자세히 보기 →</span></div></a>
     </div>
 
@@ -2209,7 +2236,7 @@ footer .ftag{display:block;margin:6px 0 18px;color:var(--fg);font-weight:500}
     <p class="lead" style="margin-top:12px;max-width:640px;color:var(--body)">작가와 활동가, 지역의 혁신가가 머물고 일하고 만나는 공간을 만듭니다. 창작이 머무는 곳에 지역의 새로운 이야기가 생깁니다.</p>
     <div class="cards sol">
       <a class="card bg wide" href="#portfolio" data-work="site-08" style="text-decoration:none"><img src="photos/482b29ffa771.webp" alt="밀리의 서재 작가의 집" loading="lazy"><div class="t"><span class="k">대표 프로젝트 · 서울 부암동</span><h3>밀리의 서재 ‘작가의 집’</h3><p><span class="dk">kt 밀리의서재가 신진 소설가를 위해 연 문학 레지던시입니다. 작가들이 머물며 글을 쓰는 집을 블랭크가 함께 만들고, 지금도 맡아 운영합니다.</span><span class="mo">kt 밀리의서재가 신진 소설가를 위해 연 문학<br>레지던시입니다. 작가들이 머물며 글을 쓰는 집을<br>블랭크가 함께 만들고, 지금도 맡아 운영합니다.</span></p><span class="tlink">자세히 보기 →</span></div></a>
-      <a class="card photo" href="#portfolio" data-work="site-16" style="text-decoration:none"><img class="media" src="photos/hq/5a9c4e10c0578.webp" alt="청자장 복합문화공간 외관" loading="lazy"><div class="t"><span class="k">세종 조치원</span><h3>조치원 청자장</h3><p><span class="dk">조치원의 오래된 건물을 창작자와 주민이 함께 쓰는 복합문화공간으로 고쳤습니다.</span><span class="mo">오래된 건물을 복합문화공간으로</span></p><span class="tlink">자세히 보기 →</span></div></a>
+      <a class="card photo" href="#portfolio" data-work="site-16" style="text-decoration:none"><img class="media" src="photos/hq/5a9c4e10c0578.webp" alt="청자장 복합문화공간 외관" loading="lazy"><div class="t"><span class="k">세종 조치원</span><h3>조치원 청자장</h3><p><span class="dk">조치원의 오래된 건물을 창작자와 주민이<br>함께 쓰는 복합문화공간으로 고쳤습니다.</span><span class="mo">오래된 건물을 복합문화공간으로</span></p><span class="tlink">자세히 보기 →</span></div></a>
       <a class="card photo" href="#portfolio" data-work="site-15" style="text-decoration:none"><img class="media" src="photos/hq/6bee813f4fa04.webp" alt="춘천 소통협력공간 커먼즈필드 춘천 외관" loading="lazy"><div class="t"><span class="k">강원 춘천</span><h3>춘천 소통협력공간</h3><p><span class="dk">지역의 혁신가와 활동가가 모여 일하고 만나는 사회혁신 일상공간, 커먼즈필드 춘천을 만들었습니다.</span><span class="mo">혁신가와 활동가가 만나는 공간</span></p><span class="tlink">자세히 보기 →</span></div></a>
     </div>
 
@@ -2218,7 +2245,7 @@ footer .ftag{display:block;margin:6px 0 18px;color:var(--fg);font-weight:500}
     <div class="cards sol">
       <a class="card bg wide" href="#portfolio" data-work="site-09" style="text-decoration:none"><img src="photos/279665be72ad.webp" alt="스테이 달이실" loading="lazy"><div class="t"><span class="k">대표 프로젝트 · 경남 거창</span><h3>거창군 ‘스테이 달이실’</h3><p><span class="dk">오래 비어 있던 농촌 빈집 네 채를 고친 거창군의 ‘경남 별장’입니다. 머무는 숙소이자 농촌 살아보기 공간으로, 블랭크가 맡아 운영하며 도시의 사람들을 거창으로 불러들입니다.</span><span class="mo">인구감소지역 거창의 빈집 네 채를 고쳤습니다.<br>숙소이자 농촌 살아보기 공간으로, 블랭크가 맡아<br>운영하며 도시의 사람들을 불러들입니다.</span></p><span class="tlink">자세히 보기 →</span></div></a>
       <a class="card photo" href="#portfolio" data-work="site-34" style="text-decoration:none"><img class="media" src="photos/e2f175b5ba95.webp" alt="강진 병영면 마을" loading="lazy"><div class="t"><span class="k">전남 강진</span><h3>병영면 마을호텔 계획 수립</h3><p><span class="dk">마을의 빈집과 유휴 공간을 엮어 마을 전체가 하나의 호텔이 되는 계획을 세웠습니다.</span><span class="mo">마을이 하나의 호텔이 되는 계획</span></p><span class="tlink">자세히 보기 →</span></div></a>
-      <a class="card photo" href="#portfolio" data-work="site-35" style="text-decoration:none"><img class="media" src="photos/a7a05370b4c7.webp" alt="장항 아우름스테이" loading="lazy"><div class="t"><span class="k">충남 서천</span><h3>장항 아우름스테이</h3><p><span class="dk">장항의 유휴 공간을 머무는 공간으로 바꿔, 지역을 찾고 머무는 사람을 늘립니다.</span><span class="mo">유휴 공간을 머무는 공간으로</span></p><span class="tlink">자세히 보기 →</span></div></a>
+      <a class="card photo" href="#portfolio" data-work="site-35" style="text-decoration:none"><img class="media" src="photos/a7a05370b4c7.webp" alt="장항 아우름스테이" loading="lazy"><div class="t"><span class="k">충남 서천</span><h3>장항 아우름스테이</h3><p><span class="dk">장항의 유휴 공간을 머무는 공간으로 바꿔,<br>지역을 찾고 머무는 사람을 늘립니다.</span><span class="mo">유휴 공간을 머무는 공간으로</span></p><span class="tlink">자세히 보기 →</span></div></a>
     </div>
   </section>
 
@@ -2998,8 +3025,8 @@ try{new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes){if(
 function tog(c){if(!mq.matches)return;var o=c.classList.toggle("open");c.setAttribute("aria-expanded",o?"true":"false")}
 for(var i=0;i<cs.length;i++){(function(c){c.addEventListener("click",function(){tog(c)});c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog(c)}})})(cs[i])}
 sync();if(mq.addEventListener)mq.addEventListener("change",sync)}catch(e){}})();</script>
-<script>/* 모바일: 회사소개 연혁 펼쳐보기 */(function(){try{var h=document.getElementById("hist");if(!h)return;var mq=window.matchMedia("(max-width:767px)");var b=document.createElement("button");b.type="button";b.className="tl-toggle";b.setAttribute("aria-controls","hist");h.parentNode.insertBefore(b,h.nextSibling);var n=h.querySelectorAll(".tl-item");var lbl=n.length>3?(n[n.length-1].querySelector(".tl-yr").textContent.split("–")[0]+"년까지 모두 보기"):"";function set(open){h.classList.toggle("tl-fold",!open&&mq.matches);b.setAttribute("aria-expanded",open?"true":"false");b.innerHTML='<i class="ln"></i><span class="tx">'+(open?"접기":lbl)+'</span><i class="ln"></i>'}
-b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")!=="true";set(o);if(!o){h.scrollIntoView({block:"start"})}});b.setAttribute("aria-expanded","false");function sync(){b.hidden=!mq.matches||n.length<=3;set(b.getAttribute("aria-expanded")==="true")}sync();if(mq.addEventListener)mq.addEventListener("change",sync)}catch(e){}})();</script>
+<script>/* 회사소개 연혁 펼쳐보기 */(function(){try{var h=document.getElementById("hist");if(!h)return;var b=document.createElement("button");b.type="button";b.className="tl-toggle";b.setAttribute("aria-controls","hist");h.parentNode.insertBefore(b,h.nextSibling);var n=h.querySelectorAll(".tl-item");var lbl=n.length>3?(n[n.length-1].querySelector(".tl-yr").textContent.split("–")[0]+"년까지 모두 보기"):"";function set(open){h.classList.toggle("tl-fold",!open);b.setAttribute("aria-expanded",open?"true":"false");b.innerHTML='<i class="ln"></i><span class="tx">'+(open?"접기":lbl)+'</span><i class="ln"></i>'}
+b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")!=="true";set(o);if(!o){h.scrollIntoView({block:"start"})}});b.setAttribute("aria-expanded","false");b.hidden=n.length<=3;if(n.length>3)set(false)}catch(e){}})();</script>
 <script>/* 회사소개 미디어: 5개씩 페이지 넘김 */
 (function(){var l=document.querySelector('#p-about .media-list'),n=document.querySelector('#p-about .ml-pager');if(!l||!n)return;
 var it=[].slice.call(l.children),per=5,tot=Math.ceil(it.length/per),cur=1;
