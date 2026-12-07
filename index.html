@@ -2852,11 +2852,14 @@ async function route(){
     const filtered=pendingScroll||h.startsWith('portfolio-');
     if(!filtered){cat='전체';q.value='';so.selectedIndex=0;renderWorks();show(0)}
     arm();
-    if(filtered){pendingScroll=false;setTimeout(()=>$('#works-top').scrollIntoView({behavior:'auto'}),0);return}}
+    if(filtered){pendingScroll=false;setTimeout(()=>jump(()=>$('#works-top').scrollIntoView()),0);return}}
   else clearTimeout(timer);
   fromWork=page==='work';
-  scrollTo({top:0,behavior:'auto'});
+  jump(()=>{try{scrollTo({top:0,left:0,behavior:'instant'})}catch(e){scrollTo(0,0)}});
 }
+/* 페이지를 바꿀 때는 부드러운 스크롤 없이 바로 맨 위로. html의 scroll-behavior:smooth 때문에 behavior:'auto'도 스르륵 올라가서,
+   그 사이 아래 내용의 페이드인이 미리 다 끝나 버리던 문제를 막음 */
+function jump(fn){const r=document.documentElement,b=r.style.scrollBehavior;r.style.scrollBehavior='auto';getComputedStyle(r).scrollBehavior;fn();r.style.scrollBehavior=b}
 let fromWork=false;
 
 /* 홈 사진: 사이트에 내장된 사진을 키로 연결 */
