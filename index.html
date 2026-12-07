@@ -3071,32 +3071,36 @@ if(tot>1)draw(false)})();
 <script>
 /* 스크롤 페이드인: 메인·솔루션·임팩트의 첫 화면 아래 내용이 화면에 들어올 때 하나씩 떠오름.
    카드 묶음은 묶음이 보일 때 카드가 차례로(0.09초 간격) 나타남. 다 나타나면 표시를 지워 원래 스타일로 돌아감.
-   움직임 줄이기 설정이면 하지 않음 */
+   메뉴로 그 페이지에 들어올 때마다 처음부터 다시 재생. 움직임 줄이기 설정이면 하지 않음 */
 (function(){
   if(!('IntersectionObserver' in window))return;
   try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
-  var GRID='.cards,.strip,.hbel,.hsteps,.faq,.gbox,.cmp',BOX='.wrap,.inv,.rv,.mgain';
+  var GRID='.cards,.strip,.hbel,.hsteps,.faq,.gbox,.cmp',BOX='.wrap,.inv,.rv,.mgain',PAGES=['p-home','p-solution','p-impact'];
   var shown=function(el){return getComputedStyle(el).display!=='none'};
   var io=new IntersectionObserver(function(es){es.forEach(function(en){
     if(!en.isIntersecting)return;io.unobserve(en.target);
     var list=en.target._sr||[en.target];
     list.forEach(function(el){el.classList.add('sr-in')});
-    setTimeout(function(){list.forEach(function(el){el.classList.remove('sr','sr-in');el.style.removeProperty('--sr-d')})},1000+list.length*90);
+    en.target._srT=setTimeout(function(){list.forEach(function(el){el.classList.remove('sr','sr-in');el.style.removeProperty('--sr-d')})},1000+list.length*90);
   })},{rootMargin:'0px 0px -8% 0px'});
-  function hide(el,d){el.classList.add('sr');if(d)el.style.setProperty('--sr-d',d.toFixed(2)+'s')}
+  function hide(el,d){el.classList.remove('sr-in');el.classList.add('sr');if(d)el.style.setProperty('--sr-d',d.toFixed(2)+'s')}
+  function watch(el,list){clearTimeout(el._srT);io.unobserve(el);el._sr=list;io.observe(el)}
   function walk(box){[].forEach.call(box.children,function(c){
     if(c.matches('script,style,template')||!shown(c))return;
     if(c.matches(GRID)){
       var kids=[].filter.call(c.children,shown);
-      if(!kids.length){hide(c);io.observe(c);return}
-      kids.forEach(function(k,i){hide(k,Math.min(i,6)*0.09)});c._sr=kids;io.observe(c);
+      if(!kids.length){hide(c);watch(c);return}
+      kids.forEach(function(k,i){hide(k,Math.min(i,6)*0.09)});watch(c,kids);
     }else if(c.matches(BOX))walk(c);
-    else{hide(c);io.observe(c)}
+    else{hide(c);watch(c)}
   })}
-  ['#p-home','#p-solution','#p-impact'].forEach(function(id){
-    var m=document.querySelector(id);if(!m)return;
-    [].forEach.call(m.querySelectorAll(':scope > section'),function(sec,i){if(i>0)walk(sec)});
-  });
+  function arm(m){[].forEach.call(m.querySelectorAll(':scope > section'),function(sec,i){if(i>0)walk(sec)})}
+  PAGES.forEach(function(id){var m=document.getElementById(id);if(m)arm(m)});
+  /* 페이지가 바뀌면(화면에 그려지기 전에) 새로 보이는 페이지를 다시 숨겨 둠 */
+  var cur=null;
+  function now(){for(var i=0;i<PAGES.length;i++){var m=document.getElementById(PAGES[i]);if(m&&!m.hidden)return m}return null}
+  cur=now();
+  addEventListener('hashchange',function(){var m=now();if(m&&m!==cur)arm(m);cur=m});
 })();
 </script>
 </body></html>
