@@ -2835,13 +2835,14 @@ $('#cf').addEventListener('submit',async e=>{
 const PAGES=['home','solution','impact','portfolio','about','contact','work'];
 const ALIAS={renovation:'solution',social:'impact','portfolio-impact':'portfolio','portfolio-research':'portfolio'};
 const baseTitle=document.title;
-let lastList=0;
+let lastList=0,backToList=false; /* 목록에서 글로 들어갔을 때의 스크롤 위치. 돌아오면 그 자리로 */
 async function route(){
   let h=location.hash.replace(/^#\/?/,'');let page=ALIAS[h]||h;
   if(h.startsWith('w-'))page='work';
   if(!PAGES.includes(page))page='home';
   const wasList=!$('#p-portfolio').hidden;
-  if(wasList&&page==='work')lastList=scrollY;
+  if(wasList&&page==='work'){lastList=scrollY;backToList=true}
+  else if(page!=='work'&&page!=='portfolio')backToList=false;
   if(h==='portfolio-impact'||h==='portfolio-research'){cat=h==='portfolio-impact'?'임팩트':'연구';q.value='';renderWorks()}
   let w=null;
   if(page==='work'){w=ALLW.find(x=>slugOf(x.id)===h.slice(2))||null;await ensurePix(w);if(location.hash.replace(/^#\/?/,'')!==h)return;renderWork(w)}
@@ -2854,6 +2855,9 @@ async function route(){
   if(page==='portfolio'){
     /* 분류·검색을 지정해 들어온 링크가 아니면 늘 '전체'의 처음 상태로 */
     const filtered=pendingScroll||h.startsWith('portfolio-');
+    /* 목록 → 글 → 목록(뒤로가기·목록으로)이면 분류·검색·정렬과 보던 위치를 그대로 */
+    if(!filtered&&backToList&&fromWork){backToList=false;fromWork=false;arm();const y=lastList;jump(()=>{try{scrollTo({top:y,left:0,behavior:'instant'})}catch(e){scrollTo(0,y)}});return}
+    backToList=false;
     if(!filtered){cat='전체';q.value='';so.selectedIndex=0;renderWorks();show(0)}
     arm();
     if(filtered){pendingScroll=false;setTimeout(()=>jump(()=>$('#works-top').scrollIntoView()),0);return}}
